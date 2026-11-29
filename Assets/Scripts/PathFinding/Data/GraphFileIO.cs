@@ -1,23 +1,23 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
 /// <summary>
-/// ¸ô®|ÂIªº¦sÀÉ»PÅªÀÉ¡]«O¯d¦Ñ®vªº¼gªk¡A¥u­×¥¿·|¥X¿ùªº¦a¤è¡^¡C
-/// ®æ¦¡¡G
+/// è·¯å¾‘é»çš„å­˜æª”èˆ‡è®€æª”ï¼ˆä¿ç•™è€å¸«çš„å¯«æ³•ï¼Œåªä¿®æ­£æœƒå‡ºéŒ¯çš„åœ°æ–¹ï¼‰ã€‚
+/// æ ¼å¼ï¼š
 ///   NumNode N
-///   ID x y z ¼Ó¼h Link ¾F©~¼Æ ¾F©~ID1 ¾F©~ID2 ...
+///   ID x y z æ¨“å±¤ Link é„°å±…æ•¸ é„°å±…ID1 é„°å±…ID2 ...
 /// </summary>
 public class GraphFileIO
 {
-    public List<NodeData> m_NodeList = new List<NodeData>(); //¸`ÂI¸ê®Æ®w¡]¤@¶}©l´N«Ø¥ß¡AÁ×§K LoadWP ®É¬O null¡^
+    public List<NodeData> m_NodeList = new List<NodeData>(); //ç¯€é»è³‡æ–™åº«ï¼ˆä¸€é–‹å§‹å°±å»ºç«‹ï¼Œé¿å… LoadWP æ™‚æ˜¯ nullï¼‰
 
-    // Application.streamingAssetsPath ¬O¡u¸ê®Æ§¨¡v¸ô®|¡]½s¿è¾¹¸Ì¬O Assets/StreamingAssets¡^¡A
-    // ¤£¬OÀÉ®×¡A©Ò¥H­n¦A±µ¤WÀÉ¦W¡C
+    // Application.streamingAssetsPath æ˜¯ã€Œè³‡æ–™å¤¾ã€è·¯å¾‘ï¼ˆç·¨è¼¯å™¨è£¡æ˜¯ Assets/StreamingAssetsï¼‰ï¼Œ
+    // ä¸æ˜¯æª”æ¡ˆï¼Œæ‰€ä»¥è¦å†æ¥ä¸Šæª”åã€‚
     public static string FilePath =>
         Path.Combine(Application.streamingAssetsPath, "waypoints.txt");
 
-    //ªì©l¤Æ¡G§â³õ´º¤¤ªº WP ª«¥óÂà¦¨¸`ÂI¸ê®Æ¡]ID = ¦b°}¦C¤¤ªº index¡^
+    //åˆå§‹åŒ–ï¼šæŠŠå ´æ™¯ä¸­çš„ WP ç‰©ä»¶è½‰æˆç¯€é»è³‡æ–™ï¼ˆID = åœ¨é™£åˆ—ä¸­çš„ indexï¼‰
     public void Init()
     {
         m_NodeList = new List<NodeData>();
@@ -27,7 +27,7 @@ public class GraphFileIO
         {
             Waypoint wp = gos[i].GetComponent<Waypoint>();
             NodeData point = new NodeData();
-            point.Id = i;                                  // ¤£¯à¥ş³¡³£¬O 0
+            point.Id = i;                                  // ä¸èƒ½å…¨éƒ¨éƒ½æ˜¯ 0
             point.Position = gos[i].transform.position;
             point.m_bLink = wp.bLink;
             point.Floor = wp.inFloor;
@@ -41,13 +41,13 @@ public class GraphFileIO
         }
     }
 
-    //¦sÀÉ
+    //å­˜æª”
     public void Save()
     {
         GameObject[] gos = GameObject.FindGameObjectsWithTag("WP");
-        List<GameObject> goList = new List<GameObject>(gos);   // ¥Î¨Ó¥H¡uª«¥ó¥»¨­¡v§ä index
+        List<GameObject> goList = new List<GameObject>(gos);   // ç”¨ä¾†ä»¥ã€Œç‰©ä»¶æœ¬èº«ã€æ‰¾ index
 
-        Directory.CreateDirectory(Application.streamingAssetsPath); // ¸ê®Æ§¨¤£¦s¦b´N¥ı«Ø¥ß
+        Directory.CreateDirectory(Application.streamingAssetsPath); // è³‡æ–™å¤¾ä¸å­˜åœ¨å°±å…ˆå»ºç«‹
         StreamWriter sw = new StreamWriter(FilePath, false);
 
         Vector3 position;
@@ -61,13 +61,13 @@ public class GraphFileIO
             Waypoint wp = gos[i].GetComponent<Waypoint>();
             if (wp == null)
             {
-                Debug.LogError(gos[i].name + " ¦³ WP Tag ¦ı¨S¦³ Waypoint ¤¸¥ó¡A¦sÀÉ¤¤¤î");
+                Debug.LogError(gos[i].name + " æœ‰ WP Tag ä½†æ²’æœ‰ Waypoint å…ƒä»¶ï¼Œå­˜æª”ä¸­æ­¢");
                 sw.Close();
                 return;
             }
 
             position = gos[i].transform.position;
-            s = "";                 // ¡¹ ¨C¤@¦æ³£­n±qªÅ¦r¦ê¶}©l¡A¤£µM·|±µ¦b¤W¤@¦æ«á­±
+            s = "";                 // â˜… æ¯ä¸€è¡Œéƒ½è¦å¾ç©ºå­—ä¸²é–‹å§‹ï¼Œä¸ç„¶æœƒæ¥åœ¨ä¸Šä¸€è¡Œå¾Œé¢
             s += i;
             s += " ";
 
@@ -80,13 +80,13 @@ public class GraphFileIO
 
             s += wp.inFloor;
             s += " ";
-            s += wp.bLink;          // bool Âà¦r¦ê·|ÅÜ¦¨ "True" / "False"
+            s += wp.bLink;          // bool è½‰å­—ä¸²æœƒè®Šæˆ "True" / "False"
             s += " ";
             s += wp.m_Neibores.Count;
             for (j = 0; j < wp.m_Neibores.Count; j++)
             {
                 GameObject nei = wp.m_Neibores[j];
-                // ¥Îª«¥ó¤ñ¹ï¦Ó¤£¬O¦W¦r¤ñ¹ï¡A¦P¦Wª«¥ó¤]¤£·|°t¿ù¡FªÅ®æ¤l¼g -1¡AÅªÀÉ®É·|²¤¹L
+                // ç”¨ç‰©ä»¶æ¯”å°è€Œä¸æ˜¯åå­—æ¯”å°ï¼ŒåŒåç‰©ä»¶ä¹Ÿä¸æœƒé…éŒ¯ï¼›ç©ºæ ¼å­å¯« -1ï¼Œè®€æª”æ™‚æœƒç•¥é
                 iNeiId = (nei == null) ? -1 : goList.IndexOf(nei);
                 s += " ";
                 s += iNeiId;
@@ -97,15 +97,15 @@ public class GraphFileIO
         sw.Close();
     }
 
-    //ÅªÀÉ¡G¦¨¥\¦^¶Ç true
+    //è®€æª”ï¼šæˆåŠŸå›å‚³ true
     public bool LoadWP()
     {
-        m_NodeList = new List<NodeData>();          // ¨C¦¸ÅªÀÉ³£²MªÅ­«¨Ó
+        m_NodeList = new List<NodeData>();          // æ¯æ¬¡è®€æª”éƒ½æ¸…ç©ºé‡ä¾†
 
-        // new StreamReader §ä¤£¨ìÀÉ®×·|ª½±µ¥á¨Ò¥~¡A¤£·|¦^¶Ç null¡A©Ò¥H­n¥ıÀË¬d
+        // new StreamReader æ‰¾ä¸åˆ°æª”æ¡ˆæœƒç›´æ¥ä¸Ÿä¾‹å¤–ï¼Œä¸æœƒå›å‚³ nullï¼Œæ‰€ä»¥è¦å…ˆæª¢æŸ¥
         if (!File.Exists(FilePath))
         {
-            Debug.LogWarning("§ä¤£¨ì¸ô®|ÀÉ¡G" + FilePath);
+            Debug.LogWarning("æ‰¾ä¸åˆ°è·¯å¾‘æª”ï¼š" + FilePath);
             return false;
         }
 
@@ -124,7 +124,7 @@ public class GraphFileIO
             string s = sLine[iLineIndex];
             iLineIndex++;
             s = s.Trim();
-            if (s.Length == 0) continue;            // ¡¹ ªÅ¦æ¡]ÀÉ®×³Ì«á¤@©w¦³¤@¦æªÅªº¡^
+            if (s.Length == 0) continue;            // â˜… ç©ºè¡Œï¼ˆæª”æ¡ˆæœ€å¾Œä¸€å®šæœ‰ä¸€è¡Œç©ºçš„ï¼‰
 
             string[] ss = s.Split(' ');
             if (ss[0].Equals("NumNode"))
@@ -133,16 +133,16 @@ public class GraphFileIO
                 for (i = 0; i < nNode; i++)
                 {
                     pNode = new NodeData();
-                    pNode.Id = i;                   // ¡¹ ID ­n³]©w¡AAddNeighbor ·|¥Î Id §PÂ_¬O¤£¬O¦Û¤v
+                    pNode.Id = i;                   // â˜… ID è¦è¨­å®šï¼ŒAddNeighbor æœƒç”¨ Id åˆ¤æ–·æ˜¯ä¸æ˜¯è‡ªå·±
                     m_NodeList.Add(pNode);
                 }
                 continue;
             }
 
             int nId = -1;
-            // ¡¹ TryParse ¥¢±Ñ®É nId ·|ÅÜ¦¨ 0¡]¤£¬O -1¡^¡A©Ò¥H­n¬İ¦^¶Ç­È
+            // â˜… TryParse å¤±æ•—æ™‚ nId æœƒè®Šæˆ 0ï¼ˆä¸æ˜¯ -1ï¼‰ï¼Œæ‰€ä»¥è¦çœ‹å›å‚³å€¼
             if (!int.TryParse(ss[0], out nId)) continue;
-            if (ss.Length < 7) continue;            // Äæ¦ì¤£°÷¡AÁ×§K IndexOutOfRange
+            if (ss.Length < 7) continue;            // æ¬„ä½ä¸å¤ ï¼Œé¿å… IndexOutOfRange
 
             int nNei = 0;
             if (nId >= 0 && nId < nNode)
